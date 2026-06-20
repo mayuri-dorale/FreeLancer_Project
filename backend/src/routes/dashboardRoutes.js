@@ -17,7 +17,7 @@ const Review =
   require("../models/Review");
 
 const User =
-  require("../models/User");
+  require("../models/user");
 
 router.get(
   "/freelancer",

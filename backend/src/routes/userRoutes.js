@@ -7,7 +7,7 @@ const authMiddleware =
   require("../middleware/authMiddleware");
 
 const User =
-  require("../models/User");
+  require("../models/user");
 
 router.get(
   "/profile",
