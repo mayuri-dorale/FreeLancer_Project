@@ -33,17 +33,58 @@ const projectSchema = new mongoose.Schema(
       },
     ],
 
-    status: {
-      type: String,
-      enum: ["open", "in-progress", "completed"],
-      default: "open",
-    },
+status: {
+  type: String,
+  enum: [
+    "Open",
+    "In Progress",
+    "Completed"
+  ],
+  default: "Open"
+},
 
     client: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
+
+
+progress: {
+  type: Number,
+  default: 0,
+  min: 0,
+  max: 100
+},
+    proposals: [
+  {
+    type:
+      mongoose.Schema.Types.ObjectId,
+    ref: "Proposal",
+  },
+],
+acceptedFreelancer: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "User",
+},
+clientReviewed: {
+  type: Boolean,
+  default: false,
+},
+
+freelancerReviewed: {
+  type: Boolean,
+  default: false,
+},
+paymentStatus: {
+  type: String,
+  enum: [
+    "Pending",
+    "Paid",
+    "Released"
+  ],
+  default: "Pending",
+},
   },
   {
     timestamps: true,

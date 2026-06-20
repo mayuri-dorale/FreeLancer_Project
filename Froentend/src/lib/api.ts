@@ -10,9 +10,12 @@ async function request(path: string, options?: RequestInit) {
   return data;
 }
 
-function authHeader() {
+function authHeader(): Record<string, string> {
   const token = localStorage.getItem("token");
-  return token ? { Authorization: `Bearer ${token}` } : {};
+
+  return token
+    ? { Authorization: `Bearer ${token}` }
+    : {};
 }
 
 export const api = {
@@ -35,10 +38,11 @@ export const api = {
   }) =>
     request("/projects", {
       method: "POST",
+      headers: authHeader(),
       body: JSON.stringify(data),
     }),
 
-    getProjects: async () => {
+  getProjects: async () => {
     const res = await fetch(`${BASE}/projects`);
 
     const data = await res.json();
@@ -77,23 +81,228 @@ export const api = {
     return data;
   },
   getProjectsByCategory: async (category: string) => {
-  const res = await fetch(
-    `${BASE}/projects/category/${category}`
-  );
+    const res = await fetch(
+      `${BASE}/projects/category/${category}`
+    );
 
-  return await res.json();
-},
+    return await res.json();
+  },
 
-getProjectsByBudget: async (
-  min: number,
-  max: number
-) => {
-  const res = await fetch(
-    `${BASE}/projects/budget/${min}/${max}`
-  );
+  getProjectsByBudget: async (
+    min: number,
+    max: number
+  ) => {
+    const res = await fetch(
+      `${BASE}/projects/budget/${min}/${max}`
+    );
 
-  return await res.json();
-},
+    return await res.json();
+  },
+  sendProposal: (data: {
+    projectId: string;
+    bidAmount: number;
+    deliveryTime: string;
+    startDate: string;
+    phone: string;
+    email: string;
+    portfolioLink: string;
+    linkedinLink: string;
+    githubLink: string;
+    resumeLink: string;
+    coverPageLink: string;
+    experience: string;
+    availability: string;
+
+  }) =>
+    request("/proposals/send", {
+      method: "POST",
+      headers: authHeader(),
+      body: JSON.stringify(data),
+    }),
+  getMyProposals: () =>
+    request("/proposals/my-proposals", {
+      method: "GET",
+      headers: authHeader(),
+    }),
+
+  getProjectProposals: (projectId: string) =>
+    request(`/proposals/project/${projectId}`, {
+      method: "GET",
+      headers: authHeader(),
+    }),
+
+  acceptProposal: (id: string) =>
+    request(`/proposals/accept/${id}`, {
+      method: "PUT",
+      headers: authHeader(),
+    }),
+
+  rejectProposal: (id: string) =>
+    request(`/proposals/reject/${id}`, {
+      method: "PUT",
+      headers: authHeader(),
+    }),
+  getConversations: () =>
+    request("/chat/conversations", {
+      method: "GET",
+      headers: authHeader(),
+    }),
+
+  getMessages: (conversationId: string) =>
+    request(
+      `/chat/messages/${conversationId}`,
+      {
+        method: "GET",
+        headers: authHeader(),
+      }
+    ),
+    markMessagesRead: (
+  conversationId: string
+) =>
+  request(
+    `/chat/read/${conversationId}`,
+    {
+      method: "PUT",
+      headers: authHeader(),
+    }
+  ),
+
+getNotifications: () =>
+  request("/notifications", {
+    method: "GET",
+    headers: authHeader(),
+  }),
+
+markNotificationRead: (id: string) =>
+  request(`/notifications/read/${id}`, {
+    method: "PUT",
+    headers: authHeader(),
+  }),
+
+markAllNotificationsRead: () =>
+  request("/notifications/read-all", {
+    method: "PUT",
+    headers: authHeader(),
+  }),
+
+  updateProjectProgress: (
+  projectId: string,
+  progress: number
+) =>
+  request(
+    `/projects/progress/${projectId}`,
+    {
+      method: "PUT",
+      headers: authHeader(),
+      body: JSON.stringify({
+        progress,
+      }),
+    }
+  ),
+  addReview: (data: {
+  projectId: string;
+  reviewFor: string;
+  rating: number;
+  comment: string;
+}) =>
+  request(
+    "/reviews/add",
+    {
+      method: "POST",
+      headers: authHeader(),
+      body: JSON.stringify(data),
+    }
+  ),
+
+getUserReviews: (
+  userId: string
+) =>
+  request(
+    `/reviews/user/${userId}`,
+    {
+      method: "GET",
+      headers: authHeader(),
+    }
+  ),
+
+getTopRatedFreelancers: () =>
+  request(
+    "/reviews/top-rated-freelancers"
+  ),
+
+getTopRatedClients: () =>
+  request(
+    "/reviews/top-rated-clients"
+  ),  
+
+getReviewSummary: (
+  userId: string
+) =>
+  request(
+    `/reviews/summary/${userId}`,
+    {
+      method: "GET",
+      headers: authHeader(),
+    }
+  ),
+ createPaymentOrder: (
+  data: {
+    projectId: string;
+    amount: number;
+  }
+) =>
+  request(
+    "/payments/create-order",
+    {
+      method: "POST",
+      headers: authHeader(),
+      body: JSON.stringify(
+        data
+      ),
+    }
+  ),
+  verifyPayment: (
+  data: {
+    razorpay_order_id: string;
+    razorpay_payment_id: string;
+    razorpay_signature: string;
+  }
+) =>
+  request(
+    "/payments/verify",
+    {
+      method: "POST",
+      headers: authHeader(),
+      body: JSON.stringify(data),
+    }
+  ),
+
+  releasePayment: (projectId: string) =>
+    request(`/payments/release/${projectId}`, {
+      method: "PUT",
+      headers: authHeader(),
+    }),
+    getProfile: () =>
+  request("/users/profile", {
+    method: "GET",
+    headers: authHeader(),
+  }),
+  getPaymentHistory: () =>
+  request("/payments/history", {
+    headers: authHeader(),
+  }),
+  getAllFreelancerReviews: () =>
+  request(
+    "/reviews/all/freelancers"
+  ),
+  getFreelancerDashboard: () =>
+  request(
+    "/dashboard/freelancer",
+    {
+      headers:
+        authHeader(),
+    }
+  ),
 };
 
 
