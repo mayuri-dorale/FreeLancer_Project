@@ -34,7 +34,7 @@ router.get(
       require("../models/Review");
 
     const User =
-      require("../models/User");
+      require("../models/user");
 
     const user =
       await User.findById(
