@@ -10,6 +10,8 @@ COPY . .
 
 RUN npm run build
 
-EXPOSE 5173
+RUN npm install -g serve
 
-CMD ["npm", "run", "dev", "--", "--host"]
+EXPOSE 10000
+
+CMD ["serve", "-s", "dist", "-l", "10000"]
