@@ -17,7 +17,6 @@ const io = require("socket.io")(server, {
   cors: {
     origin: [
       "http://localhost:3000",
-      "http://10.255.174.93:8080",
       "https://tanstack-start-app.freelance-marketplace-app.workers.dev",
     ],
     methods: ["GET", "POST"],
