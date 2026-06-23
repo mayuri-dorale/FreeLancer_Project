@@ -33,7 +33,7 @@
     { id: "chat", label: "💬 Chat" },
     { id: "payment", label: "💳 Payments" },
     { id: "reviews", label: "⭐ Reviews" },
-     { id: "profile", label: "👤 Profile" },
+  
   ];
 
   const FREELANCER_TABS = [
@@ -44,7 +44,7 @@
     { id: "tracking", label: "📊 Tracking" },
     { id: "payment", label: "💳 Payments" },
     { id: "reviews", label: "⭐ Reviews" },
-    { id: "profile", label: "👤 Profile" },
+
   ];
 
   function Bars({ data, color = "var(--primary)" }: { data: number[]; color?: string }) {
@@ -1592,8 +1592,14 @@ console.log(
 )}
                 </div>
               </div>
-              <div className="avatar">{dashboardData?.profile?.firstName?.[0]}
-{dashboardData?.profile?.lastName?.[0]}</div>
+             <div
+  className="avatar"
+  style={{ cursor: "pointer" }}
+  onClick={() => setPage("profile")}
+>
+  {dashboardData?.profile?.firstName?.[0]}
+  {dashboardData?.profile?.lastName?.[0]}
+</div>
             </div>
           </nav>
         )}
@@ -1840,7 +1846,7 @@ console.log(
                   letterSpacing: ".06em",
                 }}
               >
-                Good morning
+                
               </p>
               <h1
                 style={{
@@ -2126,7 +2132,7 @@ console.log(
             <div className="card mb16">
               <div className="section-head mb12">
                 <div className="section-title">Browse Projects</div>
-                <div className="text-sm text-muted">248 projects available</div>
+                <div className="text-sm text-muted">{projects.length} projects available</div>
               </div>
               <div className="search-bar">
                 <input
@@ -4542,12 +4548,7 @@ dashboardData?.activeProjects?.map(
                       <label className="form-label">Password</label>
                       <input className="form-input" type="password" placeholder="••••••••" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} />
                     </div>
-                    <div className="flex-between mb16 text-xs">
-                      <label className="flex-center gap6">
-                        <input type="checkbox" style={{ margin: 0 }} /> Remember me
-                      </label>
-                      <span style={{ color: "var(--primary)", cursor: "pointer" }}>Forgot password?</span>
-                    </div>
+                    
                     {authError && <div style={{ color: "var(--danger)", fontSize: 12, marginBottom: 10 }}>{authError}</div>}
                     <button
                       className="btn btn-primary"
@@ -4916,7 +4917,14 @@ dashboardData?.activeProjects?.map(
     border-radius: 999px;
     font-size: 12px;
   }
+.avatar {
+  cursor: pointer;
+  transition: transform .2s ease;
+}
 
+.avatar:hover {
+  transform: scale(1.08);
+}
   .nav { background: var(--surface); border-bottom: 0.5px solid var(--border); display: flex; align-items: center; padding: 0 20px; height: 52px; gap: 0; position: sticky; top: 0; z-index: 100; }
   .nav-logo { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; color: var(--primary); margin-right: 24px; cursor: pointer; white-space: nowrap; }
   .nav-logo span { color: var(--accent); }
