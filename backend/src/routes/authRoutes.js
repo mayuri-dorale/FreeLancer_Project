@@ -12,12 +12,13 @@ const generateToken = require("../utils/generateToken");
 router.post("/register", async (req, res) => {
   try {
     const {
-      firstName,
-      lastName,
-      email,
-      password,
-      role,
-    } = req.body;
+  firstName,
+  lastName,
+  email,
+  password,
+  role,
+  skills,
+} = req.body;
 
     const userExists = await User.findOne({ email });
 
@@ -36,12 +37,20 @@ router.post("/register", async (req, res) => {
     );
 
     const user = await User.create({
-      firstName,
-      lastName,
-      email,
-      password: hashedPassword,
-      role,
-    });
+  firstName,
+  lastName,
+  email,
+  password: hashedPassword,
+  role,
+
+  skills:
+  role === "freelancer"
+    ? (skills || "")
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean)
+    : [],
+});
 
     res.status(201).json({
       success: true,

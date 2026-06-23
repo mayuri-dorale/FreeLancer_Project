@@ -22,11 +22,25 @@ export const api = {
   login: (email: string, password: string) =>
     request("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
 
-  register: (firstName: string, lastName: string, email: string, password: string, role: string) =>
-    request("/auth/register", {
-      method: "POST",
-      body: JSON.stringify({ firstName, lastName, email, password, role }),
+  register: (
+  firstName: string,
+  lastName: string,
+  email: string,
+  password: string,
+  role: string,
+  skills: string
+) =>
+  request("/auth/register", {
+    method: "POST",
+    body: JSON.stringify({
+      firstName,
+      lastName,
+      email,
+      password,
+      role,
+      skills,
     }),
+  }),
 
   postProject: (data: {
     title: string;

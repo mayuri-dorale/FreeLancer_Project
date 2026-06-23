@@ -82,6 +82,7 @@
     const [regLast, setRegLast] = useState("");
     const [regEmail, setRegEmail] = useState("");
     const [regPassword, setRegPassword] = useState("");
+    const [regSkills, setRegSkills] = useState("");
 
     // Project post form
     const [projTitle, setProjTitle] = useState("");
@@ -305,7 +306,7 @@ const [trackingProjects, setTrackingProjects] =
       setAuthError("");
       setAuthLoading(true);
       try {
-        const data = await api.register(regFirst, regLast, regEmail, regPassword, role);
+        const data = await api.register(regFirst, regLast, regEmail, regPassword, role, regSkills);
         localStorage.setItem("token", data.token);
         localStorage.setItem(
           "userId",
@@ -1997,7 +1998,7 @@ console.log(
                   </div>
                 </div>
               </div>
-              <div className="col-side" style={{ width: 240 }}>
+              <div className="col-side">
                 <div className="card mb16">
                   <div className="section-title mb12">Active Projects</div>
                   <div
@@ -2849,7 +2850,7 @@ console.log(
                 </div>
               </div>
 
-              <div className="col-side" style={{ width: 240 }}>
+              <div className="col-side">
                <div className="card">
 
   <div className="section-title mb12">
@@ -3010,7 +3011,7 @@ console.log(
         {page === "freelancer" && (
           <div className="page active">
             <div className="cols">
-              <div className="col-side" style={{ width: 240 }}>
+              <div className="col-side">
                 <div className="card mb16">
                   <div className="profile-head">
                     <div
@@ -3085,7 +3086,7 @@ console.log(
 
                 <div className="card">
                   <div className="section-title mb12">Portfolio</div>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+                  <div className="responsive-grid">
                     {["🛒", "📱", "🎨", "➕"].map((e, i) => (
                       <div
                         key={i}
@@ -4400,7 +4401,7 @@ dashboardData?.activeProjects?.map(
                 </div>
               </div>
 
-              <div className="col-side" style={{ width: 240 }}>
+              <div className="col-side">
                 <div className="card mb16">
                   <div className="section-title mb12">{
   loggedInRole === "client"
@@ -4568,42 +4569,61 @@ dashboardData?.activeProjects?.map(
                       <input className="form-input" type="password" placeholder="Min 8 characters" value={regPassword} onChange={(e) => setRegPassword(e.target.value)} />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">I am a</label>
-                      <div
-                        style={{
-                          display: "grid",
-                          gridTemplateColumns: "1fr 1fr",
-                          gap: 8,
-                          marginTop: 4,
-                        }}
-                      >
-                        {[
-                          { id: "client" as const, e: "🏢", n: "Client", d: "Post projects & hire" },
-                          { id: "freelancer" as const, e: "💻", n: "Freelancer", d: "Find work & earn" },
-                        ].map((r) => (
-                          <div
-                            key={r.id}
-                            onClick={() => setRole(r.id)}
-                            style={{
-                              border:
-                                role === r.id
-                                  ? "2px solid var(--primary)"
-                                  : ".5px solid var(--border2)",
-                              borderRadius: 10,
-                              padding: 12,
-                              textAlign: "center",
-                              cursor: "pointer",
-                              background:
-                                role === r.id ? "var(--primary-light)" : "transparent",
-                              transition: "all .15s",
-                            }}
-                          >
-                            <div style={{ fontSize: 22, marginBottom: 4 }}>{r.e}</div>
-                            <div style={{ fontSize: 13, fontWeight: 600 }}>{r.n}</div>
-                            <div className="text-xs text-muted2">{r.d}</div>
-                          </div>
-                        ))}
-                      </div>
+                     <label className="form-label">I am a</label>
+
+<div className="responsive-grid">
+  {[
+    { id: "client" as const, e: "🏢", n: "Client", d: "Post projects & hire" },
+    { id: "freelancer" as const, e: "💻", n: "Freelancer", d: "Find work & earn" },
+  ].map((r) => (
+    <div
+      key={r.id}
+      onClick={() => setRole(r.id)}
+      style={{
+        border:
+          role === r.id
+            ? "2px solid var(--primary)"
+            : ".5px solid var(--border2)",
+        borderRadius: 10,
+        padding: 12,
+        textAlign: "center",
+        cursor: "pointer",
+        background:
+          role === r.id ? "var(--primary-light)" : "transparent",
+        transition: "all .15s",
+      }}
+    >
+      <div style={{ fontSize: 22, marginBottom: 4 }}>
+        {r.e}
+      </div>
+
+      <div style={{ fontSize: 13, fontWeight: 600 }}>
+        {r.n}
+      </div>
+
+      <div className="text-xs text-muted2">
+        {r.d}
+      </div>
+    </div>
+  ))}
+</div>
+
+{role === "freelancer" && (
+  <div className="form-group mt-3">
+    <label className="form-label">
+      Skills
+    </label>
+
+    <input
+      className="form-input"
+      placeholder="React, Node.js, MongoDB"
+      value={regSkills}
+      onChange={(e) =>
+        setRegSkills(e.target.value)
+      }
+    />
+  </div>
+)}
                     </div>
                     {authError && <div style={{ color: "var(--danger)", fontSize: 12, marginBottom: 10 }}>{authError}</div>}
                     <button
@@ -5054,4 +5074,263 @@ dashboardData?.activeProjects?.map(
   .text-muted2 { color: var(--text3); }
   .font-semibold { font-weight: 600; }
   .font-serif { font-family: 'Fraunces', serif; }
+  /* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1024px) {
+
+  .page {
+    padding: 16px;
+  }
+
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+
+  .cols {
+    flex-direction: column;
+  }
+
+  .col-side {
+    width: 100% !important;
+  }
+
+  .chat-wrap {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .chat-contacts {
+    width: 100%;
+    max-height: 220px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proposal-modal {
+    width: 90%;
+    max-width: 700px;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+  .proposal-actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+@media(max-width:768px){
+  .proposal-actions{
+    gap:8px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+
+  .page {
+    padding: 12px;
+  }
+
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar .form-input {
+    width: 100% !important;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .flex-between {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .profile-head {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .proposal-modal {
+    width: 95%;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav {
+    padding: 0 10px;
+  }
+
+  .nav-logo {
+    font-size: 15px;
+    margin-right: 10px;
+  }
+
+  .nav-right {
+    margin-left: 6px;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+  }
+
+  .proj-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .msg {
+    max-width: 90%;
+  }
+
+  .chat-input-row {
+    flex-direction: column;
+  }
+
+  .chat-input-row .btn {
+    width: 100%;
+  }
+
+  .payment-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flow-arrow {
+    display: none;
+  }
+
+  .status-track {
+    overflow-x: auto;
+  }
+
+  .status-node {
+    min-width: 90px;
+  }
+
+  .profile-avatar-lg {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+
+  .notif {
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Small Mobile ---------- */
+
+@media (max-width: 480px) {
+
+  .page {
+    padding: 10px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card-sm {
+    padding: 10px;
+  }
+
+  .proj-card {
+    padding: 12px;
+  }
+
+  .proposal-modal {
+    width: 98%;
+    padding: 12px;
+  }
+
+  .nav-tab {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .section-title {
+    font-size: 14px;
+  }
+
+  .proj-title {
+    font-size: 13px;
+  }
+
+  .stat-value {
+    font-size: 16px;
+  }
+
+  .chat-contacts {
+    max-height: 180px;
+  }
+}
+
+/* ---------- Tables ---------- */
+
+@media (max-width: 768px) {
+
+  table.data-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+}
   `;
