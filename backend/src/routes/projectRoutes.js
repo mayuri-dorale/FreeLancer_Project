@@ -4,7 +4,7 @@ const router = express.Router();
 const Project = require("../models/project");
 const protect = require("../middleware/authMiddleware");
 const Notification =require("../models/Notification");
-
+const User = require("../models/user");
 const Proposal =require("../models/Proposal");
 
 
@@ -217,6 +217,47 @@ router.get("/budget/:min/:max", async (req, res) => {
   }
 });
 
+router.get(
+  "/recommended",
+  protect,
+  async (req, res) => {
+    try {
+
+      const freelancer =
+        await User.findById(
+          req.user._id
+        );
+
+      const skills =
+        freelancer.skills || [];
+
+      const projects =
+        await Project.find({
+          skillsRequired: {
+            $in: skills,
+          },
+          status: "Open",
+        })
+          .populate(
+            "client",
+            "firstName lastName"
+          )
+          .sort({
+            createdAt: -1,
+          });
+
+      res.json(projects);
+
+    } catch (err) {
+
+      res.status(500).json({
+        message: err.message,
+      });
+
+    }
+  }
+);
+
 
 // ==========================
 // GET SINGLE PROJECT
@@ -393,44 +434,5 @@ router.put(
   }
 );
 
-router.get(
-  "/recommended",
-  protect,
-  async (req, res) => {
-    try {
 
-      const freelancer =
-        await User.findById(
-          req.user._id
-        );
-
-      const skills =
-        freelancer.skills || [];
-
-      const projects =
-        await Project.find({
-          skillsRequired: {
-            $in: skills,
-          },
-          status: "Open",
-        })
-          .populate(
-            "client",
-            "firstName lastName"
-          )
-          .sort({
-            createdAt: -1,
-          });
-
-      res.json(projects);
-
-    } catch (err) {
-
-      res.status(500).json({
-        message: err.message,
-      });
-
-    }
-  }
-);
 module.exports = router;

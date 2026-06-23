@@ -386,23 +386,17 @@ const [trackingProjects, setTrackingProjects] =
     }
 
   };
-  const loadRecommendedProjects =
-  async () => {
-    try {
+  const loadRecommendedProjects = async () => {
+  try {
+    const data = await api.getRecommendedProjects();
 
-      const data =
-        await api.getRecommendedProjects();
+    console.log("RECOMMENDED PROJECTS:", data);
 
-      setRecommendedProject(
-        data
-      );
-
-    } catch (err) {
-
-      console.error(err);
-
-    }
-  };
+    setRecommendedProject(data);
+  } catch (err) {
+    console.error(err);
+  }
+};
   const handleReleasePayment =
   async (
     projectId: string
