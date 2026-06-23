@@ -317,6 +317,14 @@ getReviewSummary: (
         authHeader(),
     }
   ),
+  getRecommendedProjects: () =>
+  request(
+    "/projects/recommended",
+    {
+      method: "GET",
+      headers: authHeader(),
+    }
+  ),
 };
 
 

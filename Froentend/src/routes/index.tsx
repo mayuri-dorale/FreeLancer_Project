@@ -152,6 +152,7 @@
 
       const [dashboardData,setDashboardData] = useState<any>(null);
 
+const [recommendedProjects,setRecommendedProject] = useState([]);
 
     const [myProposals, setMyProposals] =
       useState<any[]>([]);
@@ -385,7 +386,23 @@ const [trackingProjects, setTrackingProjects] =
     }
 
   };
-  
+  const loadRecommendedProjects =
+  async () => {
+    try {
+
+      const data =
+        await api.getRecommendedProjects();
+
+      setRecommendedProject(
+        data
+      );
+
+    } catch (err) {
+
+      console.error(err);
+
+    }
+  };
   const handleReleasePayment =
   async (
     projectId: string
@@ -954,6 +971,8 @@ useEffect(() => {
   ) {
 
     loadDashboard();
+    loadRecommendedProjects();
+
 
   }
 
@@ -1009,6 +1028,7 @@ const loadPayments = async () => {
   }
 
 }, [loggedInRole]);
+
 
     useEffect(() => {
   const token = localStorage.getItem("token");
@@ -1913,54 +1933,53 @@ console.log(
                     </button>
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    {dashboardData?.activeProjects?.map(
+{recommendedProjects.map(
   (project: any) => (
+
     <div
-      className="card-sm"
       key={project._id}
+      className="card-sm"
     >
-      <div className="flex-between mb8">
+
+      <div
+        className="flex-between mb8"
+      >
         <span
           style={{
-            fontSize: "13px",
             fontWeight: 600,
           }}
         >
           {project.title}
         </span>
 
-        <span className="badge badge-blue">
-          {project.status}
+        <span
+          className="badge badge-blue"
+        >
+          ₹{project.budget}
         </span>
       </div>
 
-      <div className="text-xs text-muted mb8">
-        Client:
-        {" "}
-        {project.client?.firstName}
-        {" "}
-        {project.client?.lastName}
-        {" · "}
-        Budget:
-        ₹{project.budget}
+      <div
+        className="text-muted mb8"
+      >
+        {project.description}
       </div>
 
-      <div className="prog-bar">
-        <div
-          className="prog-fill"
-          style={{
-            width:
-              `${project.progress || 0}%`,
-          }}
-        />
+      <div>
+        {project.skillsRequired?.map(
+          (skill: string) => (
+            <span
+              key={skill}
+              className="tag"
+            >
+              {skill}
+            </span>
+          )
+        )}
       </div>
 
-      <div className="flex-between mt8 text-xs text-muted2">
-        <span>
-          {project.progress || 0}% complete
-        </span>
-      </div>
     </div>
+
   )
 )}
                      
