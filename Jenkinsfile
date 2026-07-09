@@ -15,7 +15,7 @@ pipeline {
 
         stage('Install Backend') {
             steps {
-                dir('Backend') {
+                dir('backend') {
                     sh 'npm install'
                 }
             }
